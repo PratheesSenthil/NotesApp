@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Note</title>
+    {% load static %}
+</head>
+<body>
+<h1>View Page</h1>
+<h1>{{note.title}}</h1>
+<p>{{note.description}}</p>
+<a href="{% url 'update' note.id %}"><button>Update</button></a>
+</body>
+</html>

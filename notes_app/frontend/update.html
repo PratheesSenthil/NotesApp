@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Note</title>
+</head>
+<body>
+<h1>Update the Note</h1>
+<form action="{% url 'update' %}" method='POST'>
+    {% csrf_token %}
+    <label>Title:</label><br>
+    <input type='text' name='title' value="{{note.title}}"><br><br>
+    <label>Description:</label><br>
+    <textarea name='desc' value="{{note.description}}"></textarea>
+    <input type='submit'>
+</form>
+
+</body>
+</html>

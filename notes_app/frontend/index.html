@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    {% load Static %}
+</head>
+<body>
+<h1>This is the home page of the notes app</h1>
+<a href="{% url 'logout %}"><button>Logout</button></a>
+{% if notes: %}
+<a href="{% url 'add' %}"><button>Add</button></a>
+<div class='notes'>
+   {% for note in notes: %}
+     <div class='note'>
+         <h2>{{ note.title }}</h2>
+         <p>{{note.date}}</p>
+         <a href="{% url 'view' note.id %}"><button>View</button></a>
+         <a href="{% url 'update' note.id %}"><button>Update</button></a>
+         <a href="{% url 'delete' note.id %}"><button>Delete</button></a>
+     </div>
+    {% endfor %}
+</div>
+{% else %}
+<h1>Please Login to use the notes app</h1>
+<a href="{% url 'register' %}"><button>Register</button></a>
+<a href="{% url 'login' %}"><button>Login</button></a>
+</body>
+</html>
