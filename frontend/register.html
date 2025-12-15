@@ -1,21 +1,56 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register</title>
     {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-<h1>Register</h1>
-<form action="{% url 'register' %}" method="POST">
-    {% csrf_token %}
-    <label>Username:</label><br>
-    <input type='text' name='username'><br><br>
-    <label>Email:</label><br>
-    <input type='email' name='email'><br><br>
-    <label>Password</label><br>
-    <input type='password' name='password'><br><br>
-    <input type='submit'>
-</form>
+
+    <nav class="navbar">
+        <div class="nav-brand">NotesApp</div>
+        <div class="nav-links">
+            <a href="{% url 'login' %}" class="btn btn-secondary">Login</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="form-card" style="max-width: 400px;">
+            <h1>Create Account</h1>
+
+            <form action="{% url 'register' %}" method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type='text' id="username" name='username' required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type='email' id="email" name='email' required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type='password' id="password" name='password' required>
+                </div>
+
+                <div class="form-actions vertical">
+                    <button type='submit' class="btn btn-primary btn-block">Register</button>
+
+                    <p style="text-align: center; margin-top: 1rem;">
+                        Already have an account? <a href="{% url 'login' %}" style="color: var(--primary);">Login</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </main>
+
 </body>
 </html>

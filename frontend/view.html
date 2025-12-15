@@ -1,14 +1,40 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>View Note</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Note: {{ note.title }}</title>
     {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-<h1>View Page</h1>
-<h1>{{note.title}}</h1>
-<p>{{note.description}}</p>
-<a href="{% url 'update' note.id %}"><button>Update</button></a>
+
+    <nav class="navbar">
+        <div class="nav-brand">NotesApp</div>
+        <div class="nav-links">
+            <a href="{% url 'add' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Add Note</a>
+            <a href="{% url 'logout' %}" class="btn btn-secondary">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="note-view">
+
+            <h1 class="view-title">{{ note.title }}</h1>
+
+            <div class="note-content">
+                <p>{{ note.description }}</p>
+            </div>
+
+            <div class="view-actions">
+                <a href="{% url 'update' note.id %}" class="btn btn-primary"><i class="fas fa-edit"></i> Edit</a>
+                <a href="{% url 'delete' note.id %}" class="btn delete-btn"><i class="fas fa-trash"></i> Delete</a>
+                <a href="{% url 'index' %}" class="btn back-btn"><i class="fas fa-arrow-left"></i> Back to List</a>
+            </div>
+        </div>
+    </main>
+
 </body>
 </html>

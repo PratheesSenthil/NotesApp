@@ -1,32 +1,67 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notes</title>
     {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-<h1>This is the home page of the notes app</h1>
-{% if request.user.is_authenticated %}
-<a href="{% url 'logout' %}"><button>Logout</button></a>
-<a href="{% url 'add' %}"><button>Add</button></a>
-{% if notes  %}
-<div class='notes'>
-   {% for note in notes %}
-     <div class='note'>
-         <h2>{{ note.title }}</h2>
-         <p>{{note.date}}</p>
-         <a href="{% url 'view' note.id %}"><button>View</button></a>
-         <a href="{% url 'update' note.id %}"><button>Update</button></a>
-         <a href="{% url 'delete' note.id %}"><button>Delete</button></a>
-     </div>
-    {% endfor %}
-</div>
-{% endif %}
-{% else %}
-<h1>Please Login to use the notes app</h1>
-<a href="{% url 'register' %}"><button>Register</button></a>
-<a href="{% url 'login' %}"><button>Login</button></a>
-{% endif %}
+
+    <nav class="navbar">
+        <div class="nav-brand">NotesApp</div>
+        <div class="nav-links">
+            {% if request.user.is_authenticated %}
+                <a href="{% url 'add' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Add Note</a>
+                <a href="{% url 'logout' %}" class="btn btn-secondary">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn btn-primary">Login</a>
+                <a href="{% url 'register' %}" class="btn btn-secondary">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="container">
+        {% if request.user.is_authenticated %}
+            <div class="header-section">
+                <h1>My Dashboard</h1>
+            </div>
+
+            {% if notes %}
+                <div class="notes-grid">
+                   {% for note in notes %}
+                     <div class="note-card">
+                         <div class="note-header">
+                             <h2>{{ note.title }}</h2>
+                             <span class="note-date">{{ note.date }}</span>
+                         </div>
+
+                         <div class="note-actions">
+                             <a href="{% url 'view' note.id %}" class="btn-icon" title="View"><i class="fas fa-eye"></i> View</a>
+                             <a href="{% url 'update' note.id %}" class="btn-icon" title="Edit"><i class="fas fa-edit"></i> Edit</a>
+                             <a href="{% url 'delete' note.id %}" class="btn-icon delete" title="Delete"><i class="fas fa-trash"></i> Delete</a>
+                         </div>
+                     </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>You don't have any notes yet.</p>
+                    <a href="{% url 'add' %}">Create your first note</a>
+                </div>
+            {% endif %}
+
+        {% else %}
+            <div class="landing-hero">
+                <h1>Welcome to NotesApp</h1>
+                <p>Please login to manage your personal notes securely.</p>
+            </div>
+        {% endif %}
+    </main>
+
 </body>
 </html>
